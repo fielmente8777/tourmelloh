@@ -1,0 +1,116 @@
+/* Homepage sections added for the full site */
+.home-collections { scroll-margin-top: 110px; }
+.home-collection-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.home-collection { position: relative; display: block; min-height: 320px; border-radius: var(--radius-photo); overflow: hidden; isolation: isolate; color: var(--paper); }
+.home-collection-0 { grid-row: 1 / 3; min-height: 660px; }
+.home-collection-photo { position: absolute; inset: 0; z-index: -2; }
+.home-collection-photo img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.home-collection:hover .home-collection-photo img { transform: scale(1.04); }
+.home-collection::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 38%, oklch(16% .02 60 / .74)); }
+.home-collection-copy { position: absolute; left: 26px; right: 70px; bottom: 24px; }
+.home-collection-copy span { font-size: 14px; opacity: .86; }
+.home-collection-copy h3 { font-size: clamp(30px, 2.6vw, 42px); line-height: 1.04; letter-spacing: -.03em; margin-top: 6px; }
+.home-collection-0 .home-collection-copy h3 { font-size: clamp(40px, 3.6vw, 58px); }
+.home-collection-copy p { margin-top: 8px; font-size: 15px; line-height: 1.5; opacity: .9; }
+.home-collection-arrow { position: absolute; right: 20px; bottom: 22px; display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; background: var(--paper); color: var(--ink); transition: background .2s, color .2s; }
+.home-collection:hover .home-collection-arrow { background: var(--clay); color: var(--paper); }
+.home-collection:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
+.home-way { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8%; align-items: center; }
+.home-way-photo { position: relative; aspect-ratio: 4 / 4.6; border-radius: var(--radius-section); overflow: hidden; background: var(--paper-deep); }
+.home-way-copy h2 { margin-top: 18px; }
+.home-way-copy h2 em { color: var(--clay); }
+.home-way-list { margin: 34px 0 20px; }
+.home-way-list article { padding: 24px 0; border-top: 1px solid var(--line); }
+.home-way-list h3 { font-size: 30px; letter-spacing: -.03em; line-height: 1.1; }
+.home-way-list p { margin-top: 10px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.atlas-places { max-height: none; }
+@media (max-width: 1000px) {
+  .home-collection-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .home-collection-0 { grid-row: auto; grid-column: 1 / 3; min-height: 420px; }
+  .home-way { grid-template-columns: 1fr; gap: 40px; }
+  .home-way-photo { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 640px) {
+  .home-collection-grid { grid-template-columns: 1fr; }
+  .home-collection-0 { grid-column: auto; min-height: 380px; }
+  .home-collection { min-height: 280px; }
+}
+/* Lead collection spans three rows; the last one runs wide under the four smaller. */
+.home-collection-grid { grid-template-rows: repeat(3, minmax(280px, auto)); }
+.home-collection-0 { grid-row: 1 / 4; min-height: 0; }
+.home-collection-5 { grid-column: 2 / 4; }
+@media (max-width: 1000px) {
+  .home-collection-grid { grid-template-rows: none; }
+  .home-collection-0 { grid-row: auto; min-height: 420px; }
+  .home-collection-5 { grid-column: 1 / 3; }
+}
+@media (max-width: 640px) { .home-collection-5 { grid-column: auto; } }
+
+/* Experiences as tall photographs */
+.home-moments { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.home-moment { position: relative; display: block; aspect-ratio: 3 / 4.2; border-radius: var(--radius-photo); overflow: hidden; isolation: isolate; color: var(--paper); }
+.home-moment img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.home-moment:hover img { transform: scale(1.04); }
+.home-moment::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, oklch(16% .02 60 / .78)); }
+.home-moment-copy { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 22px; display: grid; gap: 6px; }
+.home-moment-copy small { font-size: 14px; opacity: .85; }
+.home-moment-copy strong { font-family: var(--font-editorial), Georgia, serif; font-weight: 400; font-size: clamp(24px, 2vw, 32px); line-height: 1.08; letter-spacing: -.025em; }
+.home-moment:focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; }
+
+/* The story section */
+.home-way-photo { position: relative; }
+.home-way-caption { position: absolute; z-index: 1; left: 20px; bottom: 20px; max-width: calc(100% - 40px); padding: 8px 14px; border-radius: var(--radius-pill); background: var(--paper); color: var(--ink); font-size: 14px; }
+.home-way-lead { margin-top: 20px; font-size: 17px; line-height: 1.85; color: var(--muted); max-width: 58ch; }
+.home-way-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+/* Questions and reading together */
+.home-before { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 8%; align-items: start; }
+.home-before .faq-list + .tour-text-link { margin-top: 24px; }
+.home-reading { display: grid; gap: 4px; padding: 28px; border-radius: var(--radius-panel); background: var(--paper-deep); }
+.home-reading-label { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.home-reading-item { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.home-reading-item:hover strong { color: var(--clay); }
+.home-reading-photo { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--paper); }
+.home-reading-item small { display: block; font-size: 13px; color: var(--muted); }
+.home-reading-item strong { display: block; margin-top: 4px; font-family: var(--font-editorial), Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.2; letter-spacing: -.015em; transition: color .2s; }
+.home-reading .tour-text-link { margin-top: 18px; justify-self: start; }
+
+@media (max-width: 1000px) {
+  .home-moments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-before { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 640px) {
+  .home-moments { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); scrollbar-width: none; }
+  .home-moments::-webkit-scrollbar { display: none; }
+  .home-moment { flex: 0 0 78%; scroll-snap-align: start; }
+  .home-reading { padding: 22px 18px; }
+}
+
+/* Regions index: the photograph runs the full height of the list, and every name starts on one line. */
+.atlas-number { display: inline-block; width: 26px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+@media (min-width: 701px) {
+  .atlas-layout { align-items: stretch; }
+  .atlas-visual { display: flex; flex-direction: column; }
+  .atlas-photo { flex: 1 1 auto; height: auto; min-height: 520px; }
+  .atlas-description { flex: 0 0 auto; }
+  .atlas-places { gap: 2px; }
+  .atlas-places button { min-height: 56px; padding-block: 10px; font-size: 30px; }
+  .atlas-heading > p { padding-bottom: 8px; }
+}
+
+/* Phones: regions as a swipeable row of photographs instead of a numbered list. */
+.atlas-rail, .atlas-rail-foot { display: none; }
+@media (max-width: 700px) {
+  .atlas-layout { display: none; }
+  .atlas-rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); scroll-padding-inline: var(--page-gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .atlas-rail::-webkit-scrollbar { display: none; }
+  .atlas-card { position: relative; flex: 0 0 74%; aspect-ratio: 3 / 4; border-radius: var(--radius-photo); overflow: hidden; isolation: isolate; scroll-snap-align: start; color: var(--paper); background: var(--paper-deep); }
+  .atlas-card img { object-fit: cover; }
+  .atlas-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, oklch(16% .02 60 / .78)); }
+  .atlas-card-copy { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 20px; display: grid; gap: 6px; }
+  .atlas-card-copy small { font-size: 13px; letter-spacing: .02em; opacity: .88; }
+  .atlas-card-copy strong { font-family: var(--font-editorial), Georgia, serif; font-weight: 400; font-size: 36px; line-height: 1.02; letter-spacing: -.03em; }
+  .atlas-card:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+  .atlas-rail-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .atlas-rail-foot .tour-text-link { margin-top: 0; }
+}
