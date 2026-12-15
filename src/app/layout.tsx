@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import { SITE_URL, agencyLd, brand, isProduction } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { InterfaceInteractions } from "@/components/interface-interactions";
@@ -107,6 +108,16 @@ gtag('config', 'G-02LPXMVZX9');`,
         </WishlistProvider>
         <InterfaceInteractions />
         <PhotoInteractions />
+        {/* Eazbot chatbot (moved to the left in v5.css; WhatsApp is on the right) */}
+        <Script id="eazbot-config" strategy="afterInteractive">
+          {`
+            window.eazbotConfig = {
+              ndid: "312f074f-2e8a-4de7-99a7-2cc93acd0293",
+              hid: "60318657",
+            };
+          `}
+        </Script>
+        <Script src="https://cb-script.dyq28lyxrazm2.amplifyapp.com/widget/lead-chatbot.js" strategy="afterInteractive" />
       </body>
     </html>
   );

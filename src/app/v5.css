@@ -37,8 +37,21 @@
   body { padding-bottom: 76px; }
   .site-footer .footer-bottom { padding-bottom: 24px; }
 }
+/* Floating call (left, above the Eazbot chatbot). The chatbot script always pins itself right,
+   where WhatsApp sits, so its iframe is moved to the left here. */
+.dock-call { position: fixed; z-index: 45; left: 28px; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 96px); display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #1d4ed8; box-shadow: 0 6px 22px oklch(20% .03 150 / .2); transition: background .2s, transform .2s; }
+.dock-call:hover { background: var(--ink); transform: translateY(-2px); }
+.dock-call:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+#chatbot-iframe[style*="width: 78px"] { left: 16px !important; right: auto !important; bottom: max(16px, env(safe-area-inset-bottom)) !important; }
+#chatbot-iframe[style*="width: 400px"] { left: 4px !important; right: auto !important; }
+@media (max-width: 700px) {
+  /* Phones: both sit above the contact bar. */
+  .dock-call { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 166px); }
+  #chatbot-iframe[style*="width: 78px"] { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 70px) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .dock-call { transition: none; } .dock-call:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .dock-chat { transition: none; } .dock-chat:hover { transform: none; } }
-@media print { .dock-chat, .dock-bar, .site-header, .site-footer { display: none !important; } }
+@media print { #chatbot-iframe, .dock-call, .dock-chat, .dock-bar, .site-header, .site-footer { display: none !important; } }
 
 /* Add to My Journey */
 .wl-action { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }

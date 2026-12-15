@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowUpRight, Check, Mail, Printer } from "lucide-react";
 import type { LeadType } from "@/lib/enquiry";
 import { tierLabel } from "@/content/catalog/nav-tiers";
@@ -33,6 +34,7 @@ export function EnquiryForm({
   type: LeadType; context?: string; collection?: string; departure?: { id: string; title: string; dated: boolean }; cta?: string; withWishlist?: boolean;
 }) {
   const { wishlist, index, clear } = useWishlist();
+  const router = useRouter();
   const [values, setValues] = useState<Record<string, string>>({
     name: "", email: "", phone: "", replyChannel: "WhatsApp", country: "", language: "",
     dateMode: "A month", month: "", from: "", to: "", flexible: "Yes", adults: "2", children: "", rooms: "",
@@ -119,9 +121,14 @@ export function EnquiryForm({
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.ok) { setError(data.error || "Something went wrong. Please try again."); setState("error"); return; }
+      if (data.delivered) {
+        // Saved on the dashboard: go to the thank-you page, like the other Eazotel sites.
+        if (withWishlist) clear();
+        router.push(`/thank-you?ref=${encodeURIComponent(data.reference)}`);
+        return;
+      }
       setResult({ reference: data.reference, delivered: data.delivered, summary: data.summary ?? "" });
       setState("done");
-      if (withWishlist && data.delivered) clear();
     } catch {
       setError("We could not reach our server. Please try again, or use WhatsApp.");
       setState("error");

@@ -18,13 +18,13 @@ const production = process.env.VERCEL_ENV === "production";
 
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cb-script.dyq28lyxrazm2.amplifyapp.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
   "media-src 'self'",
   "font-src 'self'",
   "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
-  "frame-src 'self' https://www.googletagmanager.com",
+  "frame-src 'self' https://www.googletagmanager.com https://cb-script.dyq28lyxrazm2.amplifyapp.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self' https://wa.me mailto:",

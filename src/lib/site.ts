@@ -22,6 +22,13 @@ export const mailboxes = {
   accounts: MAIN_INBOX,
 };
 
+/** Eazotel dashboard lead form (same API and fields as the other Eazotel sites). */
+export const leadForm = {
+  domain: "hotelradiancecourtyard",
+  // domain: "testmulti", // for testing
+  hid: "",
+};
+
 /** Search engines index only the production domain; preview hosts stay out of results. */
 export const isProduction = process.env.VERCEL_ENV === "production" || process.env.NEXT_PUBLIC_INDEX === "1";
 
