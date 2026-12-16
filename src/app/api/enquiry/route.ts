@@ -3,7 +3,7 @@ import { checkPayload, makeReference, summaryText, type EnquiryPayload } from "@
 import { SITE_URL, brand, leadForm } from "@/lib/site";
 
 /**
- * Saves an enquiry as a lead on the Eazotel dashboard (nexon addcontacts, like the other Eazotel sites).
+ * Saves an enquiry as a lead on the Eazotel dashboard (Eazotel public leads endpoint).
  * Every enquiry gets a reference first. Repeated taps with the same key return the same reference.
  * If the dashboard does not confirm the save, the guest is told plainly and offered WhatsApp/email
  * with the full summary: a request is never reported as received when it was not.
@@ -43,26 +43,26 @@ async function deliver(p: EnquiryPayload, text: string, sourceUrl: string) {
   const dates = p.wishlist?.dates;
   const exact = dates?.mode === "exact";
   try {
-    const res = await fetch("https://nexon.eazotel.com/eazotel/addcontacts", {
+    const res = await fetch("https://gn.eazotel.com/api/v1/public/leads", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        Domain: leadForm.domain,
-        Name: p.contact.name.trim(),
+        domain: leadForm.domain,
+        name: p.contact.name.trim(),
         email: p.contact.email.trim(),
-        Contact: p.contact.phone.replace(/\s+/g, ""),
-        check_in: exact ? dates?.from ?? "" : "",
-        check_out: exact ? dates?.to ?? "" : "",
-        Description: text,
-        created_from: "webform",
-        source_url: sourceUrl,
-        hId: leadForm.hid,
+        phone: p.contact.phone.replace(/\s+/g, ""),
+        checkIn: exact ? dates?.from ?? "" : "",
+        checkOut: exact ? dates?.to ?? "" : "",
+        message: text,
+        source: "webform",
+        sourceUrl: sourceUrl,
+        hid: leadForm.hid,
       }),
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) return false;
     const data = await res.json().catch(() => null);
-    return Boolean(data?.Status);
+    return Boolean(data?.success);
   } catch {
     return false;
   }
