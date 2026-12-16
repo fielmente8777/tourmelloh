@@ -21,3 +21,5 @@ export const team: { name: string; role: string; photo?: string }[] = [
   { name: "Vishal", role: "Head of Sales & Marketing" },
   { name: "Faizan", role: "Head of Operations" },
 ];
+
+// +91 9026630389

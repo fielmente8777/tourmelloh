@@ -108,7 +108,7 @@ gtag('config', 'G-02LPXMVZX9');`,
         </WishlistProvider>
         <InterfaceInteractions />
         <PhotoInteractions />
-        {/* Eazbot chatbot (moved to the left in v5.css; WhatsApp is on the right) */}
+        {/* Eazbot chatbot (default right side; WhatsApp is on the left) */}
         <Script id="eazbot-config" strategy="afterInteractive">
           {`
             window.eazbotConfig = {
