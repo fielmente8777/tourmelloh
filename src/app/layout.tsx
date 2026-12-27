@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { InterfaceInteractions } from "@/components/interface-interactions";
 import { PhotoInteractions } from "@/components/photo-interactions";
 import { ContactDock } from "@/components/contact-dock";
+import { WhatsAppStep } from "@/components/whatsapp-step";
 import { WishlistProvider } from "@/components/wishlist/provider";
 import { buildCatalogIndex } from "@/lib/catalog-index";
 import "./globals.css";
@@ -105,6 +106,7 @@ gtag('config', 'G-02LPXMVZX9');`,
         <WishlistProvider index={buildCatalogIndex()}>
           {children}
           <ContactDock />
+          <WhatsAppStep />
         </WishlistProvider>
         <InterfaceInteractions />
         <PhotoInteractions />

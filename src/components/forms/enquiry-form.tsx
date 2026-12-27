@@ -154,7 +154,7 @@ export function EnquiryForm({
           </>
         )}
         <div className="cat-band-actions">
-          <a className="cat-whatsapp" href={share} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={19} /> {result.delivered ? "Continue on WhatsApp" : "Send on WhatsApp"}</a>
+          <a className="cat-whatsapp" data-wa-direct="" href={share} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={19} /> {result.delivered ? "Continue on WhatsApp" : "Send on WhatsApp"}</a>
           {!result.delivered && <a className="cat-whatsapp" href={mail}><Mail size={18} aria-hidden="true" /> Send by email</a>}
           <button type="button" className="cat-whatsapp" onClick={() => window.print()}><Printer size={18} aria-hidden="true" /> Print summary</button>
         </div>
