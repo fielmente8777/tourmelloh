@@ -1,10 +1,17 @@
 # lp.tourmelloh.com
 
-Source of the ads landing page (Vercel project `tourmelloh-landing`, deployed by hand, not from this repo).
+Source of the ads landing page (Vercel project `tourmelloh-landing`).
 
-`index.html` is the live page of 26 Dec 2026 plus two changes:
+The live build (28 Dec 2026) downloads `index.html` from this repo at commit `111901e` and checks its SHA-1.
+A push here does NOT update the live page: it needs a new Vercel deployment.
+
+To deploy a change:
+1. Commit the new `index.html` here.
+2. Deploy a folder holding the new `index.html` and the existing `api/enquiry.js` to the `tourmelloh-landing` project.
+
+`api/enquiry.js` (saves leads to the Eazotel dashboard) is not in this repo. It is in the source of the live Vercel deployment.
+Deploying without it breaks the form. Deploying an old local copy of `index.html` undoes the changes below.
+
+Changes on 28 Dec 2026:
 - WhatsApp buttons ask for a name and number first and save them to the dashboard.
 - The form conversion (`lp_lead_submit`) fires only after the dashboard confirms the save.
-
-To deploy: replace `index.html` in the folder that also holds `api/enquiry.js`, then deploy that folder.
-`api/enquiry.js` is unchanged and is NOT in this repo. Deploying this folder alone would break the form.
