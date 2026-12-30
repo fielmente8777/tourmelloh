@@ -116,15 +116,15 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
   #heroKicker{order:1;margin:0}#heroH1{order:2;font-size:34px}#heroLead{display:none}#quote{order:3}.ticks{order:4;margin-top:8px}.rating{order:5;margin-top:4px}}
 </style>
 <section class="hero" id="top">
-  <img class="hero-img" id="heroImg" src="https://tourmelloh.com/_next/image?url=%2Fimages%2Flibrary%2Fvaranasi-ghats-dawn.webp&w=1920&q=75" alt="Boats on the Ganga at the Varanasi ghats at dawn" fetchpriority="high">
+  <img class="hero-img" id="heroImg" src="https://tourmelloh.com/_next/image?url=%2Fimages%2Flibrary%2Fvaranasi-aarti-night-wide-39004187.webp&w=1920&q=75" alt="Families and groups in boats and on the ghat at the evening Ganga Aarti, Varanasi" fetchpriority="high">
   <div class="wrap">
     <div>
-      <p class="kicker" style="color:#f2b36b" id="heroKicker">Varanasi-based travel planners · Private tours</p>
-      <h1 id="heroH1">Varanasi tour packages, <em>planned around you</em></h1>
-      <p class="lead" id="heroLead">Kashi, Sarnath, Prayagraj, Ayodhya, Gaya and the Buddhist circuit — private car, hand-picked hotels, boat rides and darshan, arranged by a local team with one coordinator from planning to drop-off.</p>
+      <p class="kicker" style="color:#f2b36b" id="heroKicker">Varanasi-based travel planners · Groups &amp; families</p>
+      <h1 id="heroH1">Varanasi group tours, <em>with hotels arranged</em></h1>
+      <p class="lead" id="heroLead">For joint families, temple groups and friends travelling together: hotels, private vehicles, boat rides and darshan across Kashi, Prayagraj and Ayodhya, arranged by a local team with one coordinator from planning to drop-off.</p>
       <ul class="ticks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>One written quote before you pay</b> — full price and inclusions, nothing added at checkout</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Standard, Premium or Luxury</b> — 3-star to 5-star and heritage stays</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>One written quote before you pay</b> — full price and inclusions, nothing added at checkout</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>A named coordinator on WhatsApp</b> throughout your trip</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Coming from abroad?</b> Share your flight or train and we plan pickups around it</span></li>
       </ul>
@@ -159,6 +159,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
         <p class="sub">Prices depend on your dates and hotels, so every trip is quoted for you. Tell us a little and we reply on WhatsApp with a route and a written quote — free, no obligation.</p>
         <div class="f-grid">
           <div class="full pkg-chip" id="pkgChip"><span>Package: <b id="pkgName"></b></span><button type="button" id="pkgClear" aria-label="Clear package">×</button></div>
+          <div class="full"><label for="fPax">How many people are travelling?</label><select id="fPax" name="travellers"><option value="Not selected" selected>Choose group size</option><option>1</option><option>2</option><option>3–4</option><option>5–8</option><option>9–15</option><option>16+ (group)</option></select></div>
           <div class="full"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required></div>
           <div class="full"><label for="fPhone">WhatsApp / phone number</label>
             <div class="phone"><select id="fCc" name="cc" aria-label="Country code"><option value="+1">+1 US / Canada</option><option value="+44">+44 UK</option><option value="+61">+61 Australia</option><option value="+64">+64 New Zealand</option><option value="+971">+971 UAE</option><option value="+966">+966 Saudi Arabia</option><option value="+974">+974 Qatar</option><option value="+965">+965 Kuwait</option><option value="+968">+968 Oman</option><option value="+973">+973 Bahrain</option><option value="+65">+65 Singapore</option><option value="+60">+60 Malaysia</option><option value="+353">+353 Ireland</option><option value="+49">+49 Germany</option><option value="+33">+33 France</option><option value="+31">+31 Netherlands</option><option value="+39">+39 Italy</option><option value="+34">+34 Spain</option><option value="+41">+41 Switzerland</option><option value="+27">+27 South Africa</option><option value="+230">+230 Mauritius</option><option value="+977">+977 Nepal</option><option value="+94">+94 Sri Lanka</option><option value="+66">+66 Thailand</option><option value="+95">+95 Myanmar</option><option value="+84">+84 Vietnam</option><option value="+81">+81 Japan</option><option value="+82">+82 South Korea</option><option value="+886">+886 Taiwan</option><option value="+91">+91 India</option><option value="">Other (type +code)</option></select>
@@ -168,9 +169,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
             <select id="fDest" name="destination">
               <option>Varanasi &amp; Sarnath</option><option>Varanasi + Prayagraj</option><option>Varanasi + Ayodhya</option><option>Varanasi, Prayagraj &amp; Ayodhya</option><option>Chitrakoot / Naimisharanya</option><option>Gaya – Pind Daan</option><option>Buddhist circuit (Sarnath, Bodh Gaya, Kushinagar)</option><option>Not sure yet – help me plan</option>
             </select></div>
-          <div class="full"><label for="fFrom">Travelling from <span style="font-weight:400;color:var(--soft)">(city or country, optional)</span></label><input id="fFrom" name="from" autocomplete="address-level2" placeholder="e.g. London, Dubai, Singapore"></div>
-          <div><label for="fMonth">When?</label><select id="fMonth" name="month"></select></div>
-          <div><label for="fPax">Travellers</label><select id="fPax" name="travellers"><option>1</option><option selected>2</option><option>3–4</option><option>5–8</option><option>9–15</option><option>16+ (group)</option></select></div>
+          <div class="full"><label for="fFrom">Travelling from <span style="font-weight:400;color:var(--soft)">(city, optional)</span></label><input id="fFrom" name="from" autocomplete="address-level2" list="cityList" placeholder="e.g. Hyderabad, Bengaluru, Chennai, Kochi"><datalist id="cityList"><option value="Hyderabad"><option value="Secunderabad"><option value="Warangal"><option value="Vijayawada"><option value="Visakhapatnam"><option value="Guntur"><option value="Tirupati"><option value="Bengaluru"><option value="Mysuru"><option value="Mangaluru"><option value="Hubballi"><option value="Chennai"><option value="Coimbatore"><option value="Madurai"><option value="Tiruchirappalli"><option value="Salem"><option value="Kochi"><option value="Thiruvananthapuram"><option value="Kozhikode"><option value="Thrissur"></datalist></div>
+          <div class="full"><label for="fMonth">When?</label><select id="fMonth" name="month"></select></div>
           <div class="full"><label for="fTier">Comfort</label><select id="fTier" name="tier"><option>Help me choose</option><option>Standard – 3-star, private AC car</option><option>Premium – 4-star, MPV/SUV, hosted</option><option>Luxury – 5-star/heritage, concierge</option></select></div>
         </div>
         <button class="btn btn-gold" type="submit" id="fSubmit">Get my price &amp; route</button>
@@ -202,6 +202,30 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
   <div><b>1</b><span>coordinator, start to finish</span></div>
 </div></div>
 
+<!-- ============ TIERS ============ -->
+<style>
+.tiers{background:var(--paper);border-block:1px solid var(--line)}
+.tiers h2{font-size:clamp(30px,4vw,46px)}
+.t-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.tier{border:1.5px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;background:var(--bg)}
+.tier.mid{border-color:var(--gold);background:#fff8ee;position:relative}
+.tier.mid::before{content:"Best balance of comfort and value";position:absolute;top:-12px;left:20px;background:var(--gold);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.tier h3{font-size:28px}
+.tier .who{color:var(--soft);font-size:14px;margin:4px 0 14px}
+.tier ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px;flex:1}
+.tier li{display:flex;gap:9px;font-size:15px}
+.tier li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:9px}
+@media(max-width:860px){.t-grid{grid-template-columns:1fr}}
+</style>
+<section class="tiers" id="tiers">
+  <div class="wrap">
+    <p class="kicker">Three comfort levels</p>
+    <h2>Same sacred route, <em>your level of comfort</em></h2>
+    <p class="lead">Pick a tier, or let us suggest one. What a tier already includes is never charged twice.</p>
+    <div class="t-grid" id="tGrid"></div>
+  </div>
+</section>
+
 <!-- ============ PACKAGES ============ -->
 <style>
 .pk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
@@ -231,30 +255,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
       <a class="btn btn-line" href="#quote">Not sure? Help me plan</a>
     </div>
     <div class="pk-grid" id="pkGrid"></div>
-  </div>
-</section>
-
-<!-- ============ TIERS ============ -->
-<style>
-.tiers{background:var(--paper);border-block:1px solid var(--line)}
-.tiers h2{font-size:clamp(30px,4vw,46px)}
-.t-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-.tier{border:1.5px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;background:var(--bg)}
-.tier.mid{border-color:var(--gold);background:#fff8ee;position:relative}
-.tier.mid::before{content:"Best balance of comfort and value";position:absolute;top:-12px;left:20px;background:var(--gold);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
-.tier h3{font-size:28px}
-.tier .who{color:var(--soft);font-size:14px;margin:4px 0 14px}
-.tier ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px;flex:1}
-.tier li{display:flex;gap:9px;font-size:15px}
-.tier li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:9px}
-@media(max-width:860px){.t-grid{grid-template-columns:1fr}}
-</style>
-<section class="tiers" id="tiers">
-  <div class="wrap">
-    <p class="kicker">Three comfort levels</p>
-    <h2>Same sacred route, <em>your level of comfort</em></h2>
-    <p class="lead">Pick a tier, or let us suggest one. What a tier already includes is never charged twice.</p>
-    <div class="t-grid" id="tGrid"></div>
   </div>
 </section>
 
@@ -457,8 +457,8 @@ const PK=[
 
 /* ---------- Ad-group variants: ?d=ayodhya etc. ---------- */
 const V={
- varanasi:{h:'Varanasi tour packages, <em>planned around you</em>',img:'varanasi-ghats-dawn.webp',alt:'Boats on the Ganga at the Varanasi ghats at dawn',dest:'Varanasi & Sarnath'},
- kashi:{h:'Kashi darshan tours, <em>with a local team</em>',img:'varanasi-ganga-aarti-36613136.webp',alt:'Ganga Aarti, Varanasi',dest:'Varanasi & Sarnath'},
+ varanasi:{h:'Varanasi group tours, <em>with hotels arranged</em>',img:'varanasi-aarti-night-wide-39004187.webp',alt:'Families and groups in boats and on the ghat at the evening Ganga Aarti, Varanasi',dest:'Varanasi & Sarnath'},
+ kashi:{h:'Kashi group tour packages, <em>with hotel stay</em>',img:'varanasi-aarti-night-wide-39004187.webp',alt:'Families and groups in boats and on the ghat at the evening Ganga Aarti, Varanasi',dest:'Varanasi & Sarnath'},
  ayodhya:{h:'Ayodhya &amp; Varanasi pilgrimage, <em>handled end to end</em>',l:'Shri Ram Janmabhoomi Mandir, Ram ki Paidi and the ghats of Kashi — private car, good hotels and one coordinator throughout.',img:'ayodhya-ram-mandir.webp',alt:'Shri Ram Janmabhoomi Mandir, Ayodhya',dest:'Varanasi + Ayodhya'},
  prayagraj:{h:'Prayagraj Sangam &amp; Kashi yatra, <em>made easy</em>',l:'A boat to the Triveni Sangam, Kashi Vishwanath darshan and Ganga Aarti — planned around your dates and pace.',img:'prayagraj-sangam-boats.webp',alt:'Boats at the Sangam, Prayagraj',dest:'Varanasi + Prayagraj'},
  buddhist:{h:'Buddhist circuit tours, <em>guided with care</em>',l:'Sarnath, Bodh Gaya, Rajgir, Nalanda, Kushinagar and Shravasti — private transfers, chosen stays and knowledgeable guides.',img:'bodhgaya-mahabodhi.webp',alt:'Mahabodhi Temple, Bodh Gaya',dest:'Buddhist circuit (Sarnath, Bodh Gaya, Kushinagar)'},
@@ -493,8 +493,8 @@ $('tGrid').innerHTML=T.map(t=>`<div class="tier${t.mid?' mid':''}"><h3>${t.n}</h
 
 /* ---------- Specialist collections ---------- */
 const W=[
+ {t:'Together — groups & joint families',x:'Kids, elders and the whole group on one trip, without the stress.',img:'varanasi-gulls-boat-34322182.webp',dest:'Varanasi, Prayagraj & Ayodhya'},
  {t:'SHRAVAN — for parents & seniors',x:'Gentle pacing, easy-access stays, family kept updated.',img:'varanasi-boats-evening.webp',dest:'Varanasi & Sarnath'},
- {t:'Together — family journeys',x:'Kids and elders on one trip, without the stress.',img:'varanasi-gulls-boat-34322182.webp',dest:'Varanasi, Prayagraj & Ayodhya'},
  {t:'Her Own Way — women-only',x:'Travel with a female host, for solo women and groups.',img:'varanasi-old-city-lanes.webp',dest:'Varanasi & Sarnath'},
  {t:'In the Footsteps of the Buddha',x:'Sarnath, Bodh Gaya, Kushinagar, Rajgir & Nalanda.',img:'sarnath-dhamek-stupa.webp',dest:'Buddhist circuit (Sarnath, Bodh Gaya, Kushinagar)'},
  {t:'Pind Daan & ancestral rites',x:'Gaya, Varanasi and Prayagraj — priests and rituals arranged.',img:'gaya-vishnupad.webp',dest:'Gaya – Pind Daan'},
@@ -543,7 +543,7 @@ mo.innerHTML=mh+'<option>Not decided yet</option>';
 let pkgSel='';
 const setPkg=name=>{pkgSel=name;$('pkgName').textContent=name;$('pkgChip').classList.toggle('on',!!name)};
 $('pkgClear').onclick=()=>setPkg('');
-const goForm=()=>{$('quote').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('fName').focus({preventScroll:true}),500)};
+const goForm=()=>{$('quote').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('fPax').focus({preventScroll:true}),500)};
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-pk]');
   if(b){const p=PK.find(x=>x.id===b.dataset.pk);setPkg(p.t+' ('+p.d+')');[...$('fDest').options].forEach(o=>{if(o.text===p.dest)o.selected=true});goForm();return}

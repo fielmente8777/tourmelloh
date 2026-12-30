@@ -15,3 +15,8 @@ Deploying without it breaks the form. Deploying an old local copy of `index.html
 Changes on 28 Dec 2026:
 - WhatsApp buttons ask for a name and number first and save them to the dashboard.
 - The form conversion (`lp_lead_submit`) fires only after the dashboard confirms the save.
+
+Changes on 30 Dec 2026 (report deck, page 43):
+- Group headline and photo on the default, `?d=varanasi` and `?d=kashi` pages.
+- Hotels (comfort levels) shown before the packages. Group size asked first, with no pre-selected number.
+- Southern cities suggested in "Travelling from".
